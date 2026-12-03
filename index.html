@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>第一百货 · 第一客厅 百样东方</title>
+  <meta name="description" content="一部由你我写下的商业史——推开第一百货时光之门，拨动机械指针，翻阅海派百年生活记忆。" />
+  <meta name="theme-color" content="#061E3E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <style>html, body { background: #061e3e; }</style>
+  <link rel="preload" as="image" href="/the-one-emporium-h5/assets/images/scene2-home/home_logo.svg" fetchpriority="high" />
+  <link rel="preload" as="image" href="/the-one-emporium-h5/assets/images/scene2-home/home_bg_curtain.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="/the-one-emporium-h5/assets/images/scene2-home/home_building.webp" fetchpriority="high" />
+  <script type="module" crossorigin src="/the-one-emporium-h5/assets/index-Bo6-953o.js"></script>
+  <link rel="modulepreload" crossorigin href="/the-one-emporium-h5/assets/gsap-DdEiTQuA.js">
+  <link rel="modulepreload" crossorigin href="/the-one-emporium-h5/assets/howler-B4A3FgE6.js">
+  <link rel="modulepreload" crossorigin href="/the-one-emporium-h5/assets/three-D8bSNRVr.js">
+  <link rel="stylesheet" crossorigin href="/the-one-emporium-h5/assets/index-B6tPhuIN.css">
+</head>
+<body>
+  <div id="app" class="app-shell opening-active">
+    <section id="preloader" class="preloader" role="status" aria-label="第一百货，正在开启">
+      <div class="opening-lockup" aria-hidden="true">
+        <svg class="opening-badge" viewBox="367 53 150 150" focusable="false">
+          <defs>
+            <linearGradient id="opening-enamel" x1="8.47165%" y1="-0.78808%" x2="97.71267%" y2="108.35121%">
+              <stop offset="1.94%" stop-color="#066E2F"/><stop offset="45.09%" stop-color="#00953D"/><stop offset="78.81%" stop-color="#53B76F"/>
+            </linearGradient>
+            <clipPath id="opening-medallion"><circle cx="441.511" cy="128.0452" r="74.4341"/></clipPath>
+          </defs>
+          <g clip-path="url(#opening-medallion)">
+            <circle cx="441.511" cy="128.0452" r="74.4341" fill="url(#opening-enamel)"/>
+            <g fill="white">
+              <polygon class="opening-jamb" points="466.3498 72.0735 460.3385 70.8932 435.8606 88.0958 435.8606 88.1169 435.8606 187.6875 441.6608 187.6875 441.6608 89.4293 441.6555 89.4297 441.6608 89.4239"/>
+              <polygon class="opening-leaf" points="448.696 91.0184 448.696 187.4208 473.48 168.9444 473.48 73.4973"/>
+            </g>
+          </g>
+        </svg>
+        <img class="opening-wordmark" src="/the-one-emporium-h5/assets/images/scene2-home/home_logo.svg" width="393" height="150" alt="" fetchpriority="high" />
+      </div>
+    </section>
+
+    <!-- 共享 WebGL 3D 舞台（仅在 Scene 1 / Scene 4 激活） -->
+    <canvas id="webgl-stage" class="webgl-stage" aria-hidden="true"></canvas>
+
+
+    <!-- 全局流金星尘 + 触控涟漪 Canvas -->
+    <canvas id="particle-canvas" class="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- 场景 1/2：图2 品牌序言首页 -->
+    <main id="scene-home" class="scene scene-home" data-scene="SCENE_HOME" aria-hidden="false">
+      <div class="home-stage" id="home-stage">
+        <!-- 背景层 (0.3x 视差) -->
+        <div class="home-layer home-bg-layer" data-depth="0.3">
+          <img
+            src="/the-one-emporium-h5/assets/images/scene2-home/home_bg_curtain.webp"
+            alt=""
+            class="home-curtain"
+            width="750"
+            height="1200"
+            fetchpriority="high"
+            loading="eager"
+          />
+          <div class="home-curtain-ext"></div>
+          <div class="home-sunburst-wrap" id="home-sunburst-wrap">
+            <img
+              src="/the-one-emporium-h5/assets/images/scene2-home/home_sunburst.webp"
+              alt=""
+              class="home-sunburst"
+              width="760"
+              height="760"
+              loading="eager"
+            />
+          </div>
+        </div>
+
+        <!-- 中景层：固定抬头 + 大楼(仅手机陀螺仪轻微视差) -->
+        <div class="home-layer home-mid-layer">
+          <header class="home-header">
+            <img
+              src="/the-one-emporium-h5/assets/images/scene2-home/home_logo.svg"
+              alt="第一百货 THE ONE EMPORIUM"
+              class="home-logo"
+              width="210"
+              height="68"
+              loading="eager"
+            />
+            <div class="home-title-wrap" id="home-title-wrap">
+              <img
+                src="/the-one-emporium-h5/assets/images/scene2-home/home_title.webp"
+                alt="第一客厅 百样东方"
+                class="home-title-img"
+                width="620"
+                height="126"
+                loading="eager"
+              />
+              <div class="home-title-sheen" aria-hidden="true"></div>
+            </div>
+          </header>
+
+          <div class="home-building-wrap" id="home-building-wrap" data-depth="0.65">
+            <img
+              src="/the-one-emporium-h5/assets/images/scene2-home/home_building.webp"
+              alt="上海第一百货历史建筑"
+              class="home-building"
+              width="1050"
+              height="700"
+              fetchpriority="high"
+              loading="eager"
+            />
+            <div class="home-building-sheen" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- 前景层：撕边信纸 + 诗意引言 + OPEN NOW（完全固定不动） -->
+        <div class="home-layer home-fg-layer">
+          <img
+            src="/the-one-emporium-h5/assets/images/scene2-home/home_torn_paper.webp"
+            alt=""
+            class="home-paper-sheet"
+            width="1125"
+            height="790"
+            loading="eager"
+          />
+
+          <img
+            src="/the-one-emporium-h5/assets/images/scene2-home/home_pedestrians.webp"
+            alt=""
+            class="home-pedestrians"
+            id="home-pedestrians"
+            width="360"
+            height="543"
+            loading="eager"
+          />
+
+          <div class="home-fg-bottom">
+            <div class="home-poetry" id="home-poetry">
+              <p class="poetry-line">来过这里的人</p>
+              <p class="poetry-line">服务过这里的人</p>
+              <p class="poetry-line">参与建设与创造的人</p>
+              <p class="poetry-line">共同写下第一百货的故事</p>
+            </div>
+
+            <button id="btn-open-now" type="button" class="btn-open-now" aria-label="开启百年商业史">
+              <span class="btn-open-breathe">
+                <img
+                  src="/the-one-emporium-h5/assets/images/scene2-home/home_btn_open.webp"
+                  alt="OPEN NOW"
+                  class="btn-open-img"
+                  width="400"
+                  height="175"
+                  loading="eager"
+                />
+                <span class="btn-open-sheen" aria-hidden="true"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 场景 2：图3 商业史导语页 -->
+    <section id="scene-intro" class="scene scene-intro is-hidden" data-scene="SCENE_INTRO" aria-hidden="true">
+      <div class="intro-stage" id="intro-stage">
+        <img
+          src="/the-one-emporium-h5/assets/images/scene3-intro/intro_bg_base.webp"
+          alt=""
+          class="intro-bg-img"
+          width="750"
+          height="1624"
+          loading="eager"
+        />
+
+        <div class="intro-content">
+          <p class="intro-eyebrow">- 一座百货商店，几代人的生活故事 -</p>
+          <h1 class="intro-headline">一部由你我写下的商业史</h1>
+          <p class="intro-question">第一次走进一间百货商店<br />你会记住什么？</p>
+
+          <div class="intro-chevrons" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+
+          <div class="intro-tags" id="intro-tags" role="group" aria-label="历史记忆胶囊"></div>
+        </div>
+
+        <!-- 跨年代人物群像 + 左玉兰枝（仅人物装饰微幅陀螺仪视差） -->
+        <div class="intro-collage" id="intro-collage">
+          <div class="intro-gold-disc">
+            <p class="intro-disc-copy">
+              还是终于买到、准备带回家的那件东西。对一座城市来说，这些都是商业发展的片段。对一个人来说，它们可能是一生难忘的第一次。从大新公司到第一百货，建筑和商品随时代变化。
+            </p>
+          </div>
+
+          <img src="/the-one-emporium-h5/assets/images/scene3-intro/cast-flower.webp" alt="" class="intro-magnolia" id="intro-magnolia" width="390" height="380" />
+          <img src="/the-one-emporium-h5/assets/images/scene3-intro/cast-p1.webp" alt="" class="intro-person p1" data-depth="0.45" width="520" height="780" />
+          <img src="/the-one-emporium-h5/assets/images/scene3-intro/cast-p2.webp" alt="" class="intro-person p2" data-depth="0.6" width="520" height="780" />
+          <img src="/the-one-emporium-h5/assets/images/scene3-intro/cast-p3.webp" alt="" class="intro-person p3" data-depth="0.75" width="520" height="780" />
+          <img src="/the-one-emporium-h5/assets/images/scene3-intro/cast-p4.webp" alt="" class="intro-person p4" data-depth="0.85" width="520" height="780" />
+          <img src="/the-one-emporium-h5/assets/images/scene3-intro/cast-p5.webp" alt="" class="intro-person p5" data-depth="0.95" width="381" height="780" />
+        </div>
+
+        <div class="intro-footer">
+          <div class="intro-quote-plaque">
+            <svg class="plaque-frame-svg" viewBox="0 0 332 86" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                d="M32,1.5 H300 V10.5 C318,10.5 330.5,24 330.5,43 C330.5,62 318,75.5 300,75.5 V84.5 H32 V75.5 C14,75.5 1.5,62 1.5,43 C1.5,24 14,10.5 32,10.5 Z"
+                fill="#FAF5E9"
+                stroke="#DFC281"
+                stroke-width="2"
+              />
+              <path
+                d="M35.5,5.5 H296.5 V14 C313,14 326.5,26.5 326.5,43 C326.5,59.5 313,72 296.5,72 V80.5 H35.5 V72 C19,72 5.5,59.5 5.5,43 C5.5,26.5 19,14 35.5,14 Z"
+                fill="none"
+                stroke="#E4CB8E"
+                stroke-width="1"
+              />
+            </svg>
+            <p>人们在这里认识新的生活，<br />也把自己的生活留在这里。</p>
+          </div>
+          <button id="btn-swipe-gate" type="button" class="swipe-gate-hint">
+            <span class="swipe-arrows" aria-hidden="true"><i></i><i></i></span>
+            <span class="swipe-text">上滑推开时光之门</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI 画板 4，坐标 1125 × 2436，共用画板定位图层和点击区。 -->
+    <section id="scene-directory" class="scene scene-directory is-hidden" aria-label="时光章节目录" aria-hidden="true" inert>
+      <div class="dir-board" id="dir-board">
+        <img class="dir-rays" src="/the-one-emporium-h5/assets/images/scene4-directory/radiating-lines.webp" alt="" />
+        <img class="dir-crown" src="/the-one-emporium-h5/assets/images/scene4-directory/arch-crown.webp" alt="" />
+        <img class="dir-clock-case" src="/the-one-emporium-h5/assets/images/scene4-directory/enamel-clock-surround.webp" alt="" />
+        <div class="dir-clock-slot" id="dir-clock-slot" aria-hidden="true">
+          <svg class="dir-fallback-clock" viewBox="0 0 200 200">
+            <g transform="translate(100 100) scale(.985 1)">
+              <circle r="95" fill="#ddd3bf" stroke="#b89554" stroke-width="4" />
+              <g data-fallback-dial></g>
+            </g>
+          </svg>
+        </div>
+        <div class="dir-jamb dir-jamb-left" aria-hidden="true"></div>
+        <div class="dir-jamb dir-jamb-right" aria-hidden="true"></div>
+        <img class="dir-lower-arch" src="/the-one-emporium-h5/assets/images/scene4-directory/lower-arch.webp" alt="" />
+        <img class="dir-lettering" src="/the-one-emporium-h5/assets/images/scene4-directory/time-memory-type.webp" alt="TIME MEMORY" />
+        <img class="dir-brand" src="/the-one-emporium-h5/assets/images/scene4-directory/dir_bottom_brand.svg" alt="第一百货 THE ONE EMPORIUM" />
+        <div id="clock-dial-zone" class="clock-dial-zone" role="slider" aria-label="拨动时钟" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1" tabindex="0"></div>
+        <nav class="dir-plaques" aria-label="时光章节目录">
+          <button type="button" class="plaque-btn plaque-chujian" data-chapter="chujian" aria-label="初见"><span>初见</span></button>
+          <button type="button" class="plaque-btn plaque-xiangshou" data-chapter="xiangshou" aria-label="相守"><span>相守</span></button>
+          <button type="button" class="plaque-btn plaque-shengzhang" data-chapter="shengzhang" aria-label="生长"><span>生长</span></button>
+          <button type="button" class="plaque-btn plaque-gongsheng" data-chapter="gongsheng" aria-label="共生"><span>共生</span></button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 场景 4：图5 复古信纸详情页 -->
+    <section id="scene-detail" class="scene scene-detail is-hidden" data-scene="SCENE_DETAIL" aria-hidden="true">
+      <div class="detail-board">
+        <header class="detail-head" aria-live="polite" aria-atomic="true">
+          <h2 class="detail-title" id="detail-title"></h2>
+          <p class="detail-meta" id="detail-meta"></p>
+          <p class="detail-tag" id="detail-tag"></p>
+          <img class="detail-heading-art" alt="" width="1125" height="500" />
+        </header>
+        <article class="detail-card" id="detail-card" aria-labelledby="detail-title">
+          <div class="card-photo-wrap">
+            <img id="detail-photo" class="card-photo" alt="" />
+          </div>
+          <div class="card-body" id="detail-body" role="region" aria-label="故事正文" tabindex="0"></div>
+          <div class="reading-track" aria-hidden="true"><i></i></div>
+          <button id="btn-open-ugc" type="button" class="btn-ugc" aria-label="点击上传你的独家记忆"></button>
+        </article>
+        <button class="detail-flip" id="btn-next-story" type="button" aria-label="滑动翻页，点击阅读下一篇"></button>
+        <button class="detail-return" id="btn-back-dir" type="button" aria-label="返回时光目录"><span>返回目录</span></button>
+      </div>
+    </section>
+
+    <!-- 原生 <dialog>：图3 历史胶囊典故弹窗 -->
+    <dialog id="capsule-dialog" class="artdeco-dialog capsule-dialog" closedby="any" aria-labelledby="capsule-title">
+      <div class="capsule-paper">
+        <div class="capsule-copy">
+          <span class="capsule-year" id="capsule-year"></span>
+          <h2 id="capsule-title" class="capsule-title"></h2>
+          <figure class="capsule-figure">
+            <img id="capsule-photo" class="capsule-photo" alt="" />
+            <figcaption class="capsule-caption"></figcaption>
+          </figure>
+          <p id="capsule-fact" class="capsule-fact"></p>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="capsule-close" aria-label="关闭记忆卡" autofocus></button>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- 故事详情页 · 第一百货记忆册 -->
+    <dialog id="ugc-dialog" class="artdeco-dialog ugc-dialog" closedby="any" aria-labelledby="ugc-dialog-title">
+      <div class="ugc-sheet">
+        <header class="ugc-header">
+          <h2 id="ugc-dialog-title"><i class="ugc-emblem" aria-hidden="true"></i>第一百货记忆册</h2>
+          <form method="dialog"><button class="ugc-x-btn" type="submit" aria-label="关闭记忆册" autofocus>×</button></form>
+        </header>
+        <section id="ugc-account" class="ugc-account" aria-label="参与账号">
+          <h3 id="ugc-login-title">登录记忆册</h3>
+          <p>登录后即可上传照片，生成属于你的百货记忆海报。</p>
+          <form id="ugc-login"><label class="ugc-field">账号<input name="name" autocomplete="username" minlength="2" maxlength="32" required placeholder="输入账号或昵称" /></label>
+          <label class="ugc-field">密码<input name="password" type="password" autocomplete="current-password" maxlength="128" required placeholder="输入密码" /></label>
+          <p id="ugc-auth-error" role="alert"></p><button class="btn-gen-poster" type="submit">登录</button></form>
+          <button id="ugc-auth-toggle" type="button">还没有账号？注册</button>
+        </section>
+        <div id="ugc-identity" hidden><span></span><button type="button">退出登录</button></div>
+        <form id="ugc-form" novalidate hidden>
+          <figure class="ugc-photo">
+            <img id="ugc-photo-preview" alt="" />
+            <figcaption><i id="ugc-photo-year"></i><span id="ugc-photo-caption"></span></figcaption>
+          </figure>
+          <div class="ugc-tools">
+            <span id="ugc-tone-label">色调</span>
+            <div class="ugc-tones" role="radiogroup" aria-labelledby="ugc-tone-label">
+              <label><input type="radio" name="tone" value="vintage" checked /><span>暖棕</span></label>
+              <label><input type="radio" name="tone" value="bw" /><span>黑白</span></label>
+              <label><input type="radio" name="tone" value="original" /><span>原色</span></label>
+            </div>
+            <label class="ugc-replace"><input id="ugc-photo-input" type="file" accept="image/jpeg,image/png,image/webp" /><span>选照片</span></label>
+          </div>
+          <div class="ugc-writing">
+            <h3 class="ugc-heading">写下你的百货记忆</h3>
+            <div class="ugc-pair">
+              <label class="ugc-field">记忆标题<input id="ugc-title" type="text" maxlength="12" required placeholder="柜台前的第一块手表" /></label>
+              <label class="ugc-field">年代<input id="ugc-year" type="text" maxlength="18" required placeholder="1958 年秋" /></label>
+            </div>
+            <label class="ugc-field ugc-story">那天发生了什么？<textarea id="ugc-text" rows="3" maxlength="120" required aria-describedby="ugc-count" placeholder="写下在第一百货让你难忘的一幕……"></textarea></label>
+            <div class="ugc-count" id="ugc-count">0 / 120</div>
+            <p id="ugc-error" class="ugc-error" role="alert" hidden></p>
+          </div>
+          <footer class="ugc-submit"><p class="ugc-disclosure">生成后，原图、海报和填写的故事将保存到第一百货活动后台，供运营人员查看。</p><button id="btn-gen-poster" type="submit" class="btn-gen-poster">生成记忆海报</button></footer>
+        </form>
+        <div id="ugc-preview-pane" class="ugc-preview-pane" hidden>
+          <p class="ugc-save-tip">海报已存入记忆册，长按或点击下方按钮保存到手机</p>
+          <img id="ugc-poster-img" class="ugc-poster-img" alt="我的第一百货记忆海报" />
+          <div class="ugc-preview-actions">
+            <button id="btn-ugc-edit" type="button" class="dialog-secondary-btn">重新编辑</button>
+            <a id="btn-ugc-download" download="the-one-emporium-memory.jpg" class="dialog-close-btn">保存海报</a>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </div>
+
+</body>
+</html>
