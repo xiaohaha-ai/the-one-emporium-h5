@@ -10,12 +10,14 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <style>html, body { background: #061e3e; }</style>
   <link rel="preload" as="image" href="/the-one-emporium-h5/assets/images/scene2-home/home_logo.svg" fetchpriority="high" />
-  <link rel="preload" as="image" href="/the-one-emporium-h5/assets/images/scene2-home/home_bg_curtain.webp" fetchpriority="high" />
-  <link rel="preload" as="image" href="/the-one-emporium-h5/assets/images/scene2-home/home_building.webp" fetchpriority="high" />
-  <script type="module" crossorigin src="/the-one-emporium-h5/assets/index-BPWxzurX.js"></script>
+  <link rel="preload" media="(max-width: 767px)" as="image" href="/the-one-emporium-h5/assets/mobile-images/scene2-home/home_bg_curtain.webp" fetchpriority="high" />
+  <link rel="preload" media="(min-width: 768px)" as="image" href="/the-one-emporium-h5/assets/images/scene2-home/home_bg_curtain.webp" fetchpriority="high" />
+  <link rel="preload" media="(max-width: 767px)" as="image" href="/the-one-emporium-h5/assets/mobile-images/scene2-home/home_building.webp" fetchpriority="high" />
+  <link rel="preload" media="(min-width: 768px)" as="image" href="/the-one-emporium-h5/assets/images/scene2-home/home_building.webp" fetchpriority="high" />
+  <script type="module" crossorigin src="/the-one-emporium-h5/assets/index-raHldNoZ.js"></script>
   <link rel="modulepreload" crossorigin href="/the-one-emporium-h5/assets/gsap-DdEiTQuA.js">
   <link rel="modulepreload" crossorigin href="/the-one-emporium-h5/assets/howler-B4A3FgE6.js">
-  <link rel="stylesheet" crossorigin href="/the-one-emporium-h5/assets/index-DpnROdA2.css">
+  <link rel="stylesheet" crossorigin href="/the-one-emporium-h5/assets/index-BEyhwFzb.css">
 </head>
 <body>
   <div id="app" class="app-shell opening-active">
@@ -52,25 +54,31 @@
       <div class="home-stage" id="home-stage">
         <!-- 背景层 (0.3x 视差) -->
         <div class="home-layer home-bg-layer" data-depth="0.3">
-          <img
-            src="/the-one-emporium-h5/assets/images/scene2-home/home_bg_curtain.webp"
-            alt=""
-            class="home-curtain"
-            width="750"
-            height="1200"
-            fetchpriority="high"
-            loading="eager"
-          />
-          <div class="home-curtain-ext"></div>
-          <div class="home-sunburst-wrap" id="home-sunburst-wrap">
+          <picture class="home-art-source">
+            <source media="(max-width: 767px)" srcset="/the-one-emporium-h5/assets/mobile-images/scene2-home/home_bg_curtain.webp" />
             <img
-              src="/the-one-emporium-h5/assets/images/scene2-home/home_sunburst.webp" fetchpriority="low"
+              src="/the-one-emporium-h5/assets/images/scene2-home/home_bg_curtain.webp"
               alt=""
-              class="home-sunburst"
-              width="760"
-              height="760"
+              class="home-curtain"
+              width="750"
+              height="1200"
+              fetchpriority="high"
               loading="eager"
             />
+          </picture>
+          <div class="home-curtain-ext"></div>
+          <div class="home-sunburst-wrap" id="home-sunburst-wrap">
+            <picture class="home-art-source">
+              <source media="(max-width: 767px)" srcset="/the-one-emporium-h5/assets/mobile-images/scene2-home/home_sunburst.webp" />
+              <img
+                src="/the-one-emporium-h5/assets/images/scene2-home/home_sunburst.webp" fetchpriority="low"
+                alt=""
+                class="home-sunburst"
+                width="760"
+                height="760"
+                loading="eager"
+              />
+            </picture>
           </div>
         </div>
 
@@ -86,52 +94,64 @@
               loading="eager"
             />
             <div class="home-title-wrap" id="home-title-wrap">
-              <img
-                src="/the-one-emporium-h5/assets/images/scene2-home/home_title.webp" fetchpriority="high"
-                alt="第一客厅 百样东方"
-                class="home-title-img"
-                width="620"
-                height="126"
-                loading="eager"
-              />
+              <picture class="home-art-source">
+                <source media="(max-width: 767px)" srcset="/the-one-emporium-h5/assets/mobile-images/scene2-home/home_title.webp" />
+                <img
+                  src="/the-one-emporium-h5/assets/images/scene2-home/home_title.webp" fetchpriority="high"
+                  alt="第一客厅 百样东方"
+                  class="home-title-img"
+                  width="620"
+                  height="126"
+                  loading="eager"
+                />
+              </picture>
               <div class="home-title-sheen" aria-hidden="true"></div>
             </div>
           </header>
 
           <div class="home-building-wrap" id="home-building-wrap" data-depth="0.65">
-            <img
-              src="/the-one-emporium-h5/assets/images/scene2-home/home_building.webp"
-              alt="上海第一百货历史建筑"
-              class="home-building"
-              width="1050"
-              height="700"
-              fetchpriority="high"
-              loading="eager"
-            />
+            <picture class="home-art-source">
+              <source media="(max-width: 767px)" srcset="/the-one-emporium-h5/assets/mobile-images/scene2-home/home_building.webp" />
+              <img
+                src="/the-one-emporium-h5/assets/images/scene2-home/home_building.webp"
+                alt="上海第一百货历史建筑"
+                class="home-building"
+                width="1050"
+                height="700"
+                fetchpriority="high"
+                loading="eager"
+              />
+            </picture>
             <div class="home-building-sheen" aria-hidden="true"></div>
           </div>
         </div>
 
         <!-- 前景层：撕边信纸 + 诗意引言 + OPEN NOW（完全固定不动） -->
         <div class="home-layer home-fg-layer">
-          <img
-            src="/the-one-emporium-h5/assets/images/scene2-home/home_torn_paper.webp" fetchpriority="low"
-            alt=""
-            class="home-paper-sheet"
-            width="1125"
-            height="790"
-            loading="eager"
-          />
+          <picture class="home-art-source">
+            <source media="(max-width: 767px)" srcset="/the-one-emporium-h5/assets/mobile-images/scene2-home/home_torn_paper.webp" />
+            <img
+              src="/the-one-emporium-h5/assets/images/scene2-home/home_torn_paper.webp" fetchpriority="low"
+              alt=""
+              class="home-paper-sheet"
+              width="1125"
+              height="790"
+              loading="eager"
+            />
+          </picture>
 
-          <img
-            src="/the-one-emporium-h5/assets/images/scene2-home/home_pedestrians.webp" fetchpriority="low"
-            alt=""
-            class="home-pedestrians"
-            id="home-pedestrians"
-            width="360"
-            height="543"
-            loading="eager"
-          />
+          <picture class="home-art-source">
+            <source media="(max-width: 767px)" srcset="/the-one-emporium-h5/assets/mobile-images/scene2-home/home_pedestrians.webp" />
+            <img
+              src="/the-one-emporium-h5/assets/images/scene2-home/home_pedestrians.webp" fetchpriority="low"
+              alt=""
+              class="home-pedestrians"
+              id="home-pedestrians"
+              width="360"
+              height="543"
+              loading="eager"
+            />
+          </picture>
 
           <div class="home-fg-bottom">
             <div class="home-poetry" id="home-poetry">
@@ -143,14 +163,17 @@
 
             <button id="btn-open-now" type="button" class="btn-open-now" aria-label="开启百年商业史">
               <span class="btn-open-breathe">
-                <img
-                  src="/the-one-emporium-h5/assets/images/scene2-home/home_btn_open.webp" fetchpriority="high"
-                  alt="OPEN NOW"
-                  class="btn-open-img"
-                  width="400"
-                  height="175"
-                  loading="eager"
-                />
+                <picture class="home-art-source">
+                  <source media="(max-width: 767px)" srcset="/the-one-emporium-h5/assets/mobile-images/scene2-home/home_btn_open.webp" />
+                  <img
+                    src="/the-one-emporium-h5/assets/images/scene2-home/home_btn_open.webp" fetchpriority="high"
+                    alt="OPEN NOW"
+                    class="btn-open-img"
+                    width="400"
+                    height="175"
+                    loading="eager"
+                  />
+                </picture>
                 <span class="btn-open-sheen" aria-hidden="true"></span>
               </span>
             </button>
@@ -191,12 +214,12 @@
             </p>
           </div>
 
-          <img data-decor data-src="/assets/images/scene3-intro/cast-flower.webp" alt="" class="intro-magnolia" id="intro-magnolia" width="390" height="380" />
-          <img data-decor data-src="/assets/images/scene3-intro/cast-p1.webp" alt="" class="intro-person p1" data-depth="0.45" width="520" height="780" />
-          <img data-decor data-src="/assets/images/scene3-intro/cast-p2.webp" alt="" class="intro-person p2" data-depth="0.6" width="520" height="780" />
-          <img data-decor data-src="/assets/images/scene3-intro/cast-p3.webp" alt="" class="intro-person p3" data-depth="0.75" width="520" height="780" />
-          <img data-decor data-src="/assets/images/scene3-intro/cast-p4.webp" alt="" class="intro-person p4" data-depth="0.85" width="520" height="780" />
-          <img data-decor data-src="/assets/images/scene3-intro/cast-p5.webp" alt="" class="intro-person p5" data-depth="0.95" width="381" height="780" />
+          <img data-src="/assets/images/scene3-intro/cast-flower.webp" alt="" class="intro-magnolia" id="intro-magnolia" width="390" height="380" />
+          <img data-src="/assets/images/scene3-intro/cast-p1.webp" alt="" class="intro-person p1" data-depth="0.45" width="520" height="780" />
+          <img data-src="/assets/images/scene3-intro/cast-p2.webp" alt="" class="intro-person p2" data-depth="0.6" width="520" height="780" />
+          <img data-src="/assets/images/scene3-intro/cast-p3.webp" alt="" class="intro-person p3" data-depth="0.75" width="520" height="780" />
+          <img data-src="/assets/images/scene3-intro/cast-p4.webp" alt="" class="intro-person p4" data-depth="0.85" width="520" height="780" />
+          <img data-src="/assets/images/scene3-intro/cast-p5.webp" alt="" class="intro-person p5" data-depth="0.95" width="381" height="780" />
         </div>
 
         <div class="intro-footer">
